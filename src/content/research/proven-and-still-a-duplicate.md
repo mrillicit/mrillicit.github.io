@@ -3,7 +3,7 @@ title: "Reachability x Exploitability via upstream leads to RCE"
 description: "A known use-after-free in a native SVG parser, four dependencies below Next.js. The obvious route to it is hardened. A second one runs through next/og, in applications that hand it a user-supplied SVG."
 pubDatetime: 2026-11-14T06:00:00Z
 severity: "critical"
-target: "NextJS"
+target: "NextJS / AI"
 theme: "web"
 tags: ["collisions", "native", "upstream", "methodology"]
 collaborators:
