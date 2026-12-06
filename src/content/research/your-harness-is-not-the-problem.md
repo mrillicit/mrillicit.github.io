@@ -1,5 +1,5 @@
 ---
-title: "Your harness is not the problem, your context is"
+title: "Stop asking Claude for a harness"
 description: "Four architectures people build for AI assisted hunting, where three of them break, and what the fourth has to get right."
 pubDatetime: 2026-12-06T06:00:00Z
 severity: "note"
@@ -7,8 +7,6 @@ target: "AI harness design"
 theme: "ai"
 tags: ["ai-agents", "harness", "context", "methodology"]
 ---
-
-Stop asking Claude to write you a harness.
 
 The model is not your problem. The architecture you picked is. There are as
 many harness designs as there are people building them, so this is only about
