@@ -6,28 +6,11 @@ import Footer from "@/components/Footer.astro";
 import Main from "@/components/Main.astro";
 import ResearchCard from "@/components/ResearchCard.astro";
 import { getSortedResearch } from "@/utils/getSortedResearch";
-import { themes, tools, talks, recognition } from "@/data/profile";
+import { tools, talks, recognition } from "@/data/profile";
 import config from "@/config";
 
 const entries = await getCollection("research");
 const sorted = getSortedResearch(entries);
-
-// Group by theme. A theme with no entries is not rendered at all.
-const grouped = themes
-  .map(theme => ({
-    theme,
-    entries: sorted.filter(({ data }) => data.theme === theme.id),
-  }))
-  .filter(group => group.entries.length > 0);
-
-// A single group is not a grouping, so the headings only earn their place
-// once there is more than one.
-const showGroupHeadings = grouped.length > 1;
-
-const themeIds = new Set(themes.map(t => t.id));
-const ungrouped = sorted.filter(
-  ({ data }) => !data.theme || !themeIds.has(data.theme)
-);
 
 const hasAnything =
   sorted.length > 0 ||
@@ -57,38 +40,11 @@ const hasAnything =
     }
 
     {
-      grouped.map(({ theme, entries: themeEntries }) => (
+      sorted.length > 0 && (
         <section class="mb-11">
-          {showGroupHeadings && (
-            <div class="border-accent mb-6 border-s-2 ps-4">
-              <h2 class="text-xl font-bold tracking-tight">{theme.name}</h2>
-              <p class="text-muted-foreground mt-1 text-sm leading-relaxed">
-                {theme.description}
-              </p>
-            </div>
-          )}
-          <div class:list={[showGroupHeadings && "ps-4.5"]}>
-            {themeEntries.map(entry => (
-              <ResearchCard variant="h3" {...entry} />
-            ))}
-          </div>
-        </section>
-      ))
-    }
-
-    {
-      ungrouped.length > 0 && (
-        <section class="mb-11">
-          {showGroupHeadings && (
-            <div class="border-border mb-6 border-s-2 ps-4">
-              <h2 class="text-xl font-bold tracking-tight">Other</h2>
-            </div>
-          )}
-          <div class:list={[showGroupHeadings && "ps-4.5"]}>
-            {ungrouped.map(entry => (
-              <ResearchCard variant="h3" {...entry} />
-            ))}
-          </div>
+          {sorted.map(entry => (
+            <ResearchCard variant="h3" {...entry} />
+          ))}
         </section>
       )
     }
